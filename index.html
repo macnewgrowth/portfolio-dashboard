@@ -242,7 +242,9 @@
     });
     IDX.companyList = Object.keys(IDX.companies).map(function (k) {
       var c = IDX.companies[k];
-      c.name = Object.keys(c.names).sort(function (a, b) { return c.names[b] - c.names[a]; })[0];
+      // 이름이 바뀐 회사는 "(구 …)" 메모가 붙은 현재 이름을, 아니면 가장 많이 쓰인 이름을 대표로 쓴다.
+      var renamed = Object.keys(c.names).filter(function (n) { return /[(（]\s*구\s*[.,:]?/.test(n); });
+      c.name = renamed[0] || Object.keys(c.names).sort(function (a, b) { return c.names[b] - c.names[a]; })[0];
       c.active = c.holdings.some(function (h) { return h.active; });
       c.bookValue = sum(c.holdings, function (h) { return h.bookValue; });
       return c;
